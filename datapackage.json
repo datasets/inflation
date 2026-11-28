@@ -81,5 +81,11 @@
       "name": "inflation-consumer"
     }
   ],
-  "collection": "inflation"
+  "collection": "inflation",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "status": "monitored"
 }
