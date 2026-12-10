@@ -1,12 +1,16 @@
 {
   "name": "inflation",
   "title": "Annual inflation by GDP deflator and consumer prices",
-  "descriptions": "Annual growth rate of the GDP implicit deflator and Inflation measured by the consumer price inde",
   "licenses": [
     {
-      "name": "ODC-PDDL-1.0",
-      "path": "http://opendatacommons.org/licenses/pddl/",
-      "title": "Open Data Commons Public Domain Dedication and License v1.0"
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "World Bank source data: Creative Commons Attribution 4.0 International"
+    },
+    {
+      "name": "PDDL-1.0",
+      "path": "https://opendatacommons.org/licenses/pddl/1-0/",
+      "title": "Maintainers’ own packaging: Public Domain Dedication and License"
     }
   ],
   "keywords": [
@@ -18,17 +22,16 @@
     "The World Bank"
   ],
   "version": "2.0.0",
-  "last_updated": "2016-03-04",
   "sources": [
     {
       "name": "The World Bank",
-      "path": "http://data.worldbank.org/indicator/NY.GDP.DEFL.KD.ZG",
-      "title": "The World Bank"
+      "path": "https://data.worldbank.org/indicator/NY.GDP.DEFL.KD.ZG",
+      "title": "World Bank: Inflation, GDP deflator (annual %)"
     },
     {
       "name": "The World Bank",
-      "path": "http://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-      "title": "The World Bank"
+      "path": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+      "title": "World Bank: Inflation, consumer prices (annual %)"
     }
   ],
   "resources": [
@@ -50,8 +53,13 @@
           },
           {
             "name": "Inflation",
-            "type": "number"
+            "type": "number",
+            "description": "Annual percentage change; not a price index."
           }
+        ],
+        "primaryKey": [
+          "Country Code",
+          "Year"
         ]
       },
       "name": "inflation-gdp"
@@ -74,8 +82,13 @@
           },
           {
             "name": "Inflation",
-            "type": "number"
+            "type": "number",
+            "description": "Annual percentage change; not a price index."
           }
+        ],
+        "primaryKey": [
+          "Country Code",
+          "Year"
         ]
       },
       "name": "inflation-consumer"
@@ -87,5 +100,110 @@
     "refresh": "quarterly",
     "workflow": ".github/workflows/actions.yml"
   },
-  "status": "monitored"
+  "status": "monitored",
+  "description": "Annual inflation rates by country and World Bank aggregate, measured by consumer prices and the GDP deflator. Values are annual percentage changes; coverage varies by economy.",
+  "views": [
+    {
+      "name": "inflation-consumer-world",
+      "title": "World consumer-price inflation",
+      "resources": [
+        "inflation-consumer"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 280,
+        "transform": [
+          {
+            "filter": {
+              "field": "Country Code",
+              "equal": "WLD"
+            }
+          }
+        ],
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "quantitative",
+            "axis": {
+              "format": "d"
+            },
+            "title": "Year",
+            "scale": {
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "Inflation",
+            "type": "quantitative",
+            "title": "Annual change (%)"
+          },
+          "tooltip": [
+            {
+              "field": "Year",
+              "type": "ordinal"
+            },
+            {
+              "field": "Inflation",
+              "type": "quantitative",
+              "format": ".2f"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "inflation-gdp-world",
+      "title": "World GDP-deflator inflation",
+      "resources": [
+        "inflation-gdp"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 280,
+        "transform": [
+          {
+            "filter": {
+              "field": "Country Code",
+              "equal": "WLD"
+            }
+          }
+        ],
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "quantitative",
+            "axis": {
+              "format": "d"
+            },
+            "title": "Year",
+            "scale": {
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "Inflation",
+            "type": "quantitative",
+            "title": "Annual change (%)"
+          },
+          "tooltip": [
+            {
+              "field": "Year",
+              "type": "ordinal"
+            },
+            {
+              "field": "Inflation",
+              "type": "quantitative",
+              "format": ".2f"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

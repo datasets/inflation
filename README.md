@@ -1,33 +1,22 @@
-<a className="gh-badge" href="https://datahub.io/core/inflation"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
-
-Inflation, GDP deflator (annual %) and Inflation, consumer prices (annual %) for most countries in the world when it has been measured. 
+Annual inflation rates by country and World Bank aggregate, using consumer prices and the GDP deflator. Both measures are annual percentage changes, not price-index levels.
 
 ## Data
 
-The data comes from [The World Bank (CPI)](https://api.worldbank.org/v2/en/indicator/NY.GDP.DEFL.KD.ZG?downloadformat=csv), [The World Bank (GDP)](https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG?downloadformat=csv)  and is collected from 1973 to 2014. There are some values missing from data so users of the data will have to *guess* what should be in the empty slots.
+- `data/inflation-consumer.csv`: [consumer-price inflation (FP.CPI.TOTL.ZG)](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG), with observations from 1960.
+- `data/inflation-gdp.csv`: [GDP-deflator inflation (NY.GDP.DEFL.KD.ZG)](https://data.worldbank.org/indicator/NY.GDP.DEFL.KD.ZG), with observations from 1961.
 
-The actual download happens via [The World Bank's API (with csv as the requested format) (CPI)](https://api.worldbank.org/v2/en/indicator/NY.GDP.DEFL.KD.ZG?downloadformat=csv), [The World Bank's API (with csv as the requested format) (GDP)](https://api.worldbank.org/v2/en/indicator/FP.CPI.TOTL.ZG?downloadformat=csv).
+Each file contains `Country`, `Country Code`, `Year` and `Inflation`. Countries, territories and World Bank aggregates appear together; filter the country code to select the series you need. Coverage varies by economy. Missing country-year observations are omitted, not zero and not estimates to fill without a stated method. The charts show the World Bank's published World aggregate (`WLD`), not an average calculated here.
 
-## Preparation
+## Source and licence
 
-### Usage of process.py
+Source: World Bank, World Development Indicators. The consumer-price series credits the IMF's International Financial Statistics; the GDP-deflator series draws on national accounts and World Bank estimates. Both indicator pages label the data [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); credit the World Bank and the indicator. The maintainers' own packaging is dedicated under [PDDL](https://opendatacommons.org/licenses/pddl/1-0/), without removing the source attribution requirement.
 
-Convert World Bank Inflation data into a data package resource.
+## Preparation and upkeep
 
-### Requirements
-- Python 3 required.
+Updated quarterly by `.github/workflows/actions.yml`. The refresh validates the package and runs the shared DataPressr data gate before committing.
 
-### Processing
-Run the following to download and process data:
+With Python 3 installed, download and process both indicators with:
+
 ```bash
 make data
 ```
-
-## Automation
-
-Up-to-date (auto-updates every 3 months) inflation dataset could be found on the datahub.io:
-https://datahub.io/core/inflation
-
-## License
-
-This Data Package is licensed by its maintainers under the [Public Domain Dedication and License (PDDL)](http://opendatacommons.org/licenses/pddl/1.0/).
