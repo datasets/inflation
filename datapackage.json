@@ -105,7 +105,7 @@
   "views": [
     {
       "name": "inflation-consumer-world",
-      "title": "World consumer-price inflation",
+      "title": "World inflation spiked to 8% in 2022 and has fallen back to 3%",
       "resources": [
         "inflation-consumer"
       ],
@@ -152,7 +152,8 @@
             }
           ]
         }
-      }
+      },
+      "description": "Annual change in consumer prices, world."
     },
     {
       "name": "inflation-gdp-world",
