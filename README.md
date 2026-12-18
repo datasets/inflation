@@ -1,4 +1,4 @@
-Annual inflation rates by country and World Bank aggregate, using consumer prices and the GDP deflator. Both measures are annual percentage changes, not price-index levels.
+World consumer price inflation spiked to 8% in 2022 and was back to 3% in 2025; by the GDP deflator the 1974 peak was 17%. Annual inflation rates by country and World Bank aggregate, using consumer prices and the GDP deflator. Both measures are annual percentage changes, not price-index levels.
 
 ## Data
 
