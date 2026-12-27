@@ -101,11 +101,11 @@
     "workflow": ".github/workflows/actions.yml"
   },
   "status": "monitored",
-  "description": "Consumer price inflation in the world's middle-ranked country spiked to 8% in 2022 and was back to 3% in 2025; by the GDP deflator the 1974 peak was 17%. Annual inflation by country and World Bank aggregate, measured by consumer prices (from 1960) and the GDP deflator (from 1961).",
+  "description": "Prices rose by more than 8% in half the world's countries in 2022; by 2025 the typical country was back to 3%. The worst year was 1974, at 17% by the GDP deflator. Annual inflation by country and World Bank aggregate, measured by consumer prices (from 1960) and the GDP deflator (from 1961).",
   "views": [
     {
       "name": "inflation-consumer-world",
-      "title": "Inflation in the world's middle-ranked country spiked to 8% in 2022 and has fallen back to 3%",
+      "title": "Inflation in the typical country spiked to 8% in 2022 and has fallen back to 3%",
       "resources": [
         "inflation-consumer"
       ],
@@ -160,7 +160,7 @@
     },
     {
       "name": "inflation-gdp-world",
-      "title": "By the GDP deflator, inflation in the middle-ranked country peaked at 17% in 1974 and was 3.4% in 2025",
+      "title": "By the GDP deflator, inflation in the typical country peaked at 17% in 1974 and was 3.4% in 2025",
       "resources": [
         "inflation-gdp"
       ],

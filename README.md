@@ -1,4 +1,4 @@
-Consumer price inflation in the world's middle-ranked country spiked to 8% in 2022 and was back to 3% in 2025; by the GDP deflator the 1974 peak was 17%. Annual inflation rates by country and World Bank aggregate, using consumer prices and the GDP deflator. Both measures are annual percentage changes, not price-index levels.
+Prices rose by more than 8% in half the world's countries in 2022; by 2025 the typical country was back to 3%. The worst year was 1974, at 17% by the GDP deflator. Annual inflation rates by country and World Bank aggregate, using consumer prices and the GDP deflator. Both measures are annual percentage changes, not price-index levels.
 
 ## Data
 
