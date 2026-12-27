@@ -1,11 +1,11 @@
-World consumer price inflation spiked to 8% in 2022 and was back to 3% in 2025; by the GDP deflator the 1974 peak was 17%. Annual inflation rates by country and World Bank aggregate, using consumer prices and the GDP deflator. Both measures are annual percentage changes, not price-index levels.
+Consumer price inflation in the world's middle-ranked country spiked to 8% in 2022 and was back to 3% in 2025; by the GDP deflator the 1974 peak was 17%. Annual inflation rates by country and World Bank aggregate, using consumer prices and the GDP deflator. Both measures are annual percentage changes, not price-index levels.
 
 ## Data
 
 - `data/inflation-consumer.csv`: [consumer-price inflation (FP.CPI.TOTL.ZG)](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG), with observations from 1960.
 - `data/inflation-gdp.csv`: [GDP-deflator inflation (NY.GDP.DEFL.KD.ZG)](https://data.worldbank.org/indicator/NY.GDP.DEFL.KD.ZG), with observations from 1961.
 
-Each file contains `Country`, `Country Code`, `Year` and `Inflation`. Countries, territories and World Bank aggregates appear together; filter the country code to select the series you need. Coverage varies by economy. Missing country-year observations are omitted, not zero and not estimates to fill without a stated method. The charts show the World Bank's published World aggregate (`WLD`), not an average calculated here.
+Each file contains `Country`, `Country Code`, `Year` and `Inflation`. Countries, territories and World Bank aggregates appear together; filter the country code to select the series you need. Coverage varies by economy. Missing country-year observations are omitted, not zero and not estimates to fill without a stated method. The charts show the World Bank's published World aggregate (`WLD`), which is the median country's rate, not an average weighted by the size of economies. A weighted average is higher: the IMF puts world inflation at 8.7% in 2022 and 4.1% in 2025 ([core/imf-world-economic-outlook](https://datahub.io/core/imf-world-economic-outlook)). The World series starts in 1981 for consumer prices and 1962 for the GDP deflator.
 
 ## Source and licence
 
